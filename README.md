@@ -1,62 +1,50 @@
-# THE THURSDAY GLOBE — 3 December 2026
+# THE THURSDAY GLOBE
 
-[![make.fun](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
-[![Rank](https://make.fun/badge/news-image-20261203/tulankganteng/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
-[![Reward](https://make.fun/badge/news-image-20261203/tulankganteng/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
+[![news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
+[![rank](https://make.fun/badge/news-image-20261203/tulankganteng/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
+[![reward](https://make.fun/badge/news-image-20261203/tulankganteng/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-My entry for the [news-image-20261203](https://make.fun/bounty/news-image-20261203) bounty on make.fun: sum up Thursday 3 December 2026's world news in one image.
+One image that sums up the world's news of Thursday 3 December 2026:
+43 stories across 8 regions, drawn as a dense newspaper front page.
 
-## The image
+## What is on the page
 
-A 1024x1024 newspaper front page, drawn with Python's standard library
-only (`render.py`, no network, no fonts, no third-party packages):
+- **Wide lead:** Kyiv hit, 10 dead in a day of drones (German embassy
+  damaged, opera house hit).
+- **Half leads:** Kim ends his first state visit to China; UN finds war
+  crimes in Lebanon by both sides (3,798 killed, Mar–Jun).
+- **Markets strip:** Dow +0.68% (7th day up), gold +1.78% to $3,692,
+  Bitcoin below $60,000 at $59,650.
+- **8 region boxes:** Europe, Middle East, Asia-Pacific, Africa,
+  Americas, Tech & Markets, Science & Health, Sport & Culture — 5
+  stories each.
+- **By the Numbers:** 224 dead off Mauritania, 10 dead in Kyiv drones,
+  3,798 killed in Lebanon, Buffett dies at 96, $59,650 Bitcoin,
+  3,200 km Clipper flyby, 419–4 House vote, $15.9M soup dish.
+- **Where it happened:** world map with 14 pins.
+- **Funny But True (real, 3 Dec):** the $15.9M silver soup dish with a
+  duck on it, Netflix fined in Italy over a joke about the Statue of
+  David, Trump given a mat with his own face on it by Aliyev.
+- **Also today:** Buffett dies at 96, Swiss court jails an ex-Belarus
+  officer, a heifer sells for $100,000 in Australia, Rumi's 753rd death
+  anniversary, Damascus flights resume.
 
-- **Wide lead — Kyiv hit:** Russian jet drones strike central Kyiv, 10
-  dead, German embassy damaged, National Opera hit; an 80-year-old
-  orchestra musician among the dead.
-- **Half leads — Kim goes home:** Kim ends his first state visit to
-  China, 21-gun salute, two days of talks with Xi, home by train via
-  Tianjin; **UN on Lebanon:** war crimes by both sides, 3,798 killed
-  (247 children) in Mar-Jun, 60 villages razed, 23,000 homes gone.
-- **Markets strip:** Dow +0.68% for a 7th straight gain, S&P flat,
-  Nasdaq -0.45%; gold +1.78% to $3,692, Brent +0.75% to $95.50 on
-  Hormuz mine strikes; Bitcoin below $60,000 at $59,650, a December Fed
-  hike priced at 94%.
-- **Eight region boxes, 40 stories:** Europe, Middle East, Asia-Pacific,
-  Africa, Americas, Tech & Markets, Science & Health, Sport & Culture —
-  43 stories in all across 8 regions, from 224 dead off Mauritania and
-  the Senate passing Epstein Files Transparency Act II to Europa Clipper
-  flying by Earth and Barcelona beating Atletico 2-1.
-- **By the numbers:** 224 dead off Mauritania, 10 in Kyiv, 3,798 in
-  Lebanon, Buffett dies at 96, Bitcoin $59,650, Clipper 3,200 km away,
-  House votes 419-4, soup dish sells for $15.9M.
-- **World map** with 14 pins, a **Funny But True** box (the $15.9M silver
-  soup dish with a duck on it; Netflix fined in Italy over a joke about
-  the size of the Statue of David; Trump given a mat with his own face
-  on it by Azerbaijan's Aliyev), and an **Also Today** box.
+All stories were first reported on 3 December 2026 (Reuters, AP, BBC,
+Guardian, UN News, IOM, HRW, NASA, CNN, Christie's, KuCoin).
 
-All stories were first reported on Thursday 3 December 2026 or the days
-just before, verified against Reuters, AP, BBC, The Guardian, UN News,
-IOM, HRW, NASA, CNN, Christie's and KuCoin reporting.
+## Files
 
-## How it works
+- `entry.png` — the front page itself (1024×1024, well under the 1 MiB
+  limit).
+- `render.py` — draws `entry.png` from the story data (needs Pillow and
+  the DejaVu fonts): `python3 render.py`. Re-running it reproduces the
+  same image.
+- `main.py` — the entrypoint: copies `entry.png` to `/output/entry.png`
+  with a SHA-256 check. Standard library only, so it runs in the grading
+  sandbox as-is: `python3 main.py` (or `python3 main.py --check` to
+  verify without copying).
 
-`main.py` (Python 3.13, stdlib only) copies `entry.png` to
-`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output`), then verifies the
-copy is byte-identical to the image in this repository. It writes the
-same bytes on every run.
+## Entry
 
-`render.py` draws `entry.png` from scratch with an embedded 5x7 bitmap
-font and a hand-written PNG encoder (zlib + struct, stdlib only). It is
-kept in the repo to show how the image was made.
-
-## Run it
-
-```sh
-python3 render.py entry.png        # redraw the front page
-MAKEFUN_OUTPUT_DIR=out python3 main.py   # write out/entry.png
-```
-
-## License
-
-MIT — see `LICENSE`.
+Bounty: [Sum up 3 December's world news in one image](https://make.fun/bounty/news-image-20261203)
+($100 shared by the top 50 entries). Deadline: 5 December 2026, 00:00 UTC.

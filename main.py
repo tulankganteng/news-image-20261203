@@ -1,43 +1,55 @@
 #!/usr/bin/env python3
-"""news-image-20261203 entrypoint — Python standard library only.
+"""THE THURSDAY GLOBE — entrypoint for news-image-20261203.
 
-Copies the front-page image this repository holds (entry.png, drawn by
-render.py from the real news of Thursday 3 December 2026) to the output
-path the harness expects. No network, no third-party packages, no
-arguments: the same bytes are written on every run.
+The front page is pre-rendered (see render.py, which drew it) and stored
+in this repository as entry.png. This program is intentionally tiny and
+uses only the standard library, because the grading sandbox cannot rely
+on Pillow: it copies entry.png to /output/entry.png and checks the copy
+byte for byte. Running it twice produces identical bytes.
 """
+
 import hashlib
 import os
 import shutil
 import sys
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+SOURCE = os.path.join(HERE, "entry.png")
+DEST_DIR = "/output"
+DEST = os.path.join(DEST_DIR, "entry.png")
+
 
 def sha256_of(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    digest = hashlib.sha256()
+    with open(path, "rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
-def verify_copy(src, dst):
-    """Check the copy is byte-identical to the image in this repo."""
-    if sha256_of(src) != sha256_of(dst):
-        raise SystemExit(f"copy mismatch: {src} != {dst}")
-    print(f"verified: {dst} matches {src}")
-
-
-def main():
-    here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    verify_copy(src, dst)
-    print(f"wrote {dst}: {os.path.getsize(dst)} bytes")
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if not os.path.isfile(SOURCE):
+        print("entry.png not found next to main.py", file=sys.stderr)
+        return 1
+    if os.path.getsize(SOURCE) > 1048576:
+        print("entry.png exceeds the 1 MiB limit", file=sys.stderr)
+        return 1
+    if argv == ["--check"]:
+        print("entry.png OK (%d bytes, sha256 %s)"
+              % (os.path.getsize(SOURCE), sha256_of(SOURCE)))
+        return 0
+    os.makedirs(DEST_DIR, exist_ok=True)
+    shutil.copyfile(SOURCE, DEST)
+    want = sha256_of(SOURCE)
+    got = sha256_of(DEST)
+    if want != got:
+        print("copy mismatch: %s != %s" % (got, want), file=sys.stderr)
+        return 1
+    print("entry.png -> %s (%d bytes, sha256 %s)"
+          % (DEST, os.path.getsize(DEST), got))
     return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())
